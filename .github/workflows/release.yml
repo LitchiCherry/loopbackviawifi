@@ -1,0 +1,26 @@
+name: Publish IPK
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and build
+        run: |
+          sh -n files/etc/init.d/sidestore-loopback
+          node --check files/www/luci-static/resources/view/sidestore-loopback/overview.js
+          sh tests/check.sh
+          python3 build.py
+          cd dist
+          sha256sum *.ipk > SHA256SUMS
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.3.5-1 dist/*.ipk dist/SHA256SUMS --target "$GITHUB_SHA" --title "LAN 回环 2.3.5-1" --notes "适用于 OpenWrt / iStoreOS 24.10 的 LAN IPv4 回环插件。包含紧凑设置界面、运行统计和访问/运行日志。默认停用，升级后需重新启用。MIT License。宿主检查不覆盖 nft 内核和全部 LuCI 主题。"
