@@ -18,6 +18,7 @@ jobs:
           set -eu
           tag=v2.3.5-1
           name=luci_app_loopbackviawifi_2.3.5-1_all.ipk
+          gh release edit "$tag" --title "$name"
           id=$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq '.assets[] | select(.name | endswith(".ipk")) | .id')
           test -n "$id"
           gh api --method PATCH "repos/$GH_REPO/releases/assets/$id" -f name="$name"
