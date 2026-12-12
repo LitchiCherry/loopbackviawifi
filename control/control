@@ -1,0 +1,9 @@
+Package: luci-app-sidestore-loopback
+Version: 2.3.5-1
+Architecture: all
+Maintainer: Local
+Section: luci
+Priority: optional
+Depends: luci-base, rpcd-mod-file, firewall4
+Description: Opt-in IPv4 LAN reflection for LAN devices
+Installed-Size: 12

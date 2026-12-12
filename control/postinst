@@ -1,0 +1,16 @@
+#!/bin/sh
+[ -n "$IPKG_INSTROOT" ] && exit 0
+[ -r /www/luci-static/resources/view/sidestore-loopback/overview.js ] || {
+ logger -t sidestore-loopback 'Installation failed: LuCI view missing'
+ exit 1
+}
+# Require explicit opt-in even when replacing an older enabled package.
+/etc/init.d/sidestore-loopback stop || exit 1
+uci set sidestore-loopback.settings=settings || exit 1
+uci set sidestore-loopback.settings.enabled=0 || exit 1
+uci commit sidestore-loopback || exit 1
+/etc/init.d/sidestore-loopback enable || exit 1
+rm -f /tmp/luci-indexcache
+rm -rf /tmp/luci-modulecache
+/etc/init.d/rpcd reload
+exit 0

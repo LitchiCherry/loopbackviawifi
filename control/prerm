@@ -1,0 +1,5 @@
+#!/bin/sh
+[ -n "$IPKG_INSTROOT" ] && exit 0
+/etc/init.d/sidestore-loopback stop || exit 1
+/etc/init.d/sidestore-loopback disable
+exit 0
