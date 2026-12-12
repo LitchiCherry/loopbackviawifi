@@ -8,7 +8,7 @@
 - 停用或卸载时移除本插件规则。
 - 显示命中包数、流量及最近访问日志时间。
 - 提供运行日志和可选、限速的访问日志，支持 IP / 协议筛选。
-- SideStore 设置中的 Connection Config 关闭 Use Local VPN，连接到 Wi-Fi 即可刷新 App。
+- SideStore 设置中的 Connection Config 关闭 Use Local VPN。连接到 Wi-Fi，即可手动在 SideStore 中刷新 App。
 
 ## 安装与使用
 
