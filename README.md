@@ -10,6 +10,10 @@
 - 提供运行日志和可选、限速的访问日志，支持 IP / 协议筛选。
 - SideStore 设置中的 Connection Config 关闭 Use Local VPN。连接到 Wi-Fi，即可手动在 SideStore 中刷新 App。
 
+## 实际运行截图
+
+![iStoreOS 中的 LAN 回环实际运行界面](docs/images/lan-loopback-running.webp)
+
 ## 安装与使用
 
 在 iStoreOS 手动安装 Release 中的 `.ipk`，打开「服务 → LAN 回环」。填写实际 LAN 接口及网段，设置目标地址，启用后保存并应用。
