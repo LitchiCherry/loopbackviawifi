@@ -10,20 +10,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Normalize release asset name
+      - uses: actions/checkout@v4
+      - name: Check and build
+        run: |
+          sh -n files/etc/init.d/sidestore-loopback
+          node --check files/www/luci-static/resources/view/sidestore-loopback/overview.js
+          sh tests/check.sh
+          python3 build.py
+          mv dist/luci-app-sidestore-loopback_2.3.6-1_all.ipk dist/luci_app_loopbackviawifi_2.3.6-1_all.ipk
+          cd dist
+          sha256sum *.ipk > SHA256SUMS
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
-          set -eu
-          tag=v2.3.5-1
-          name=luci_app_loopbackviawifi_2.3.5-1_all.ipk
-          gh release edit "$tag" --title "$name"
-          id=$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq '.assets[] | select(.name | endswith(".ipk")) | .id')
-          test -n "$id"
-          gh api --method PATCH "repos/$GH_REPO/releases/assets/$id" -f name="$name"
-          mkdir download
-          gh release download "$tag" --pattern "$name" --dir download
-          cd download
-          sha256sum "$name" > SHA256SUMS
-          gh release upload "$tag" SHA256SUMS --clobber
+          gh release create v2.3.6-1 dist/*.ipk dist/SHA256SUMS --target "$GITHUB_SHA" --title "luci_app_loopbackviawifi_2.3.6-1_all.ipk" --notes "访问日志与最近记录增加日期，格式 YYYY-MM-DD HH:mm:ss。运行日志保留系统原始日期时间。回环逻辑不变。"
