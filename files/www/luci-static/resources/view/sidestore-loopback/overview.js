@@ -27,6 +27,13 @@ return view.extend({
   var automatic=true;
   auto.addEventListener('click',function(ev){ev.preventDefault();automatic=!automatic;auto.textContent=automatic?'自动刷新：开启':'自动刷新：暂停';});
   var mode='access',lines=[];
+  function logTime(line){
+   var iso=line.match(/\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}/);
+   if(iso)return iso[0].replace('T',' ');
+   var m=line.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(\d{2}:\d{2}:\d{2})\s+(\d{4})\b/);
+   if(m){var month=String(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1])+1).padStart(2,'0');return m[4]+'-'+month+'-'+m[2].padStart(2,'0')+' '+m[3];}
+   return line.match(/\b\d{2}:\d{2}:\d{2}\b/)?.[0] || '—';
+  }
   function cell(v){return E('td',{},v || '—');}
   function draw(){
    var rows=[];
@@ -38,7 +45,7 @@ return view.extend({
      function field(k){var x=l.match(new RegExp('(?:^|\\s)'+k+'=([^\\s]+)'));return x?x[1]:'';}
      var proto=field('PROTO');if(protocol.value!=='全部协议' && proto!==protocol.value)return;
      var time=l.match(/\b\d{2}:\d{2}:\d{2}\b/);
-     rows.push(E('tr',{},[cell(time?time[0]:''),cell(field('SRC')),cell(proto),cell(field('SPT')),cell(field('DST')),cell(field('DPT'))]));
+     rows.push(E('tr',{},[cell(logTime(l)),cell(field('SRC')),cell(proto),cell(field('SPT')),cell(field('DST')),cell(field('DPT'))]));
     } else rows.push(E('tr',{},[E('td',{colspan:6,style:'white-space:pre-wrap'},l)]));
    });
    body.replaceChildren.apply(body,rows.length?rows:[E('tr',{},[E('td',{colspan:6},mode==='access'?'暂无匹配记录；请确认已启用记录访问并保存应用。':'暂无运行日志')])]);
@@ -53,7 +60,7 @@ return view.extend({
     var c=text.match(/counter packets (\d+) bytes (\d+)/);nums[1].textContent=c?c[1]+' 包':'0 包';
     var bytes=c?Number(c[2]):0;nums[2].textContent=bytes>=1048576?(bytes/1048576).toFixed(1)+' MB':bytes>=1024?(bytes/1024).toFixed(1)+' KB':bytes+' B';
     lines=(r[1].stdout||'').split('\n').filter(Boolean);
-    var recent=lines.filter(function(l){return l.indexOf('lan-loopback:')>=0;}).pop();var t=recent&&recent.match(/\b\d{2}:\d{2}:\d{2}\b/);nums[3].textContent=t?t[0]:'—';
+    var recent=lines.filter(function(l){return l.indexOf('lan-loopback:')>=0;}).pop();var t=recent&&recent.match(/\b\d{2}:\d{2}:\d{2}\b/);nums[3].textContent=recent?logTime(recent):'—';
     last.textContent='最近读取 '+new Date().toLocaleTimeString()+' · 每 5 秒更新，访问日志可能稍有延迟';error.textContent='';draw();
    }).catch(function(e){error.textContent=e.message;});
   }
