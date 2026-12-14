@@ -1,5 +1,5 @@
 Package: luci-app-sidestore-loopback
-Version: 2.3.5-1
+Version: 2.3.6-1
 Architecture: all
 Maintainer: Local
 Section: luci
