@@ -12,7 +12,8 @@
 
 ## 实际运行截图
 
-![iStoreOS 中的 LAN 回环实际运行界面](docs/images/lan-loopback-running.webp)
+<img width="1436" height="897" alt="image" src="https://github.com/user-attachments/assets/15c9e383-2486-4292-a026-12bac6d8fbc6" />
+
 
 ## 安装与使用
 
